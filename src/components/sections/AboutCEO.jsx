@@ -119,7 +119,7 @@ const AboutCEO = () => {
               Sob a liderança do <strong className="text-gray-900">Dr. Pedro Henrique Galvão</strong>, especialista em Nutrologia e Geriatria com mais de 10 anos de experiência, e da <strong className="text-gray-900">Dra. Amanda Galvão</strong>, especialista em farmácia estética e botox, a Clínica Galvão combina ciência de ponta com acolhimento genuíno.
             </p>
             <p className="text-base md:text-lg text-secondary leading-relaxed">
-              Juntos, eles transformam um espaço onde a medicina preventiva, o cuidado estético e o bem-estar se encontram para oferecer uma experiência de saúde verdadeiramente integral.
+              Juntos, eles construíram um espaço onde a medicina preventiva, o cuidado estético e o bem-estar se encontram. Hoje, esse cuidado está em duas unidades, em Trairi e em Flecheiras, e chega também à casa dos pacientes com a coleta domiciliar de exames.
             </p>
           </motion.div>
 

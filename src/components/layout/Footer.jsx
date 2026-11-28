@@ -2,15 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   MapPin,
-  Phone,
   Mail,
   Facebook,
   Instagram,
-  Linkedin,
   Clock,
-  Heart,
 } from 'lucide-react';
 import logo from '../../assets/logo-clinica-galvao.webp';
+import { units, EMAIL } from '../../data/units';
 
 const Footer = () => {
   const scrollToSection = (id) => {
@@ -47,8 +45,7 @@ const Footer = () => {
               />
             </a>
             <p className="text-gray-400 leading-relaxed">
-              Há mais de 10 anos oferecendo atendimento médico de excelência com
-              humanização e tecnologia de ponta. Sua saúde é nossa prioridade.
+              Há mais de 10 anos oferecendo atendimento médico de excelência com humanização e tecnologia de ponta, agora em Trairi e Flecheiras. Sua saúde é nossa prioridade.
             </p>
           </motion.div>
 
@@ -65,8 +62,9 @@ const Footer = () => {
               {[
                 { name: 'Início', id: 'home' },
                 { name: 'Especialidades', id: 'specialties' },
-                { name: 'Ambiente', id: 'environment' },
+                { name: 'Coleta Domiciliar', id: 'coleta-domiciliar' },
                 { name: 'Equipe', id: 'team' },
+                { name: 'Unidades', id: 'unidades' },
                 { name: 'Agendar', id: 'location' },
               ].map((link) => (
                 <li key={link.id}>
@@ -90,39 +88,40 @@ const Footer = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="space-y-4"
           >
-            <h4 className="text-lg font-bold mb-4">Contato</h4>
+            <h4 className="text-lg font-bold mb-4">Unidades e Contato</h4>
             <ul className="space-y-4">
-              <li className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-gray-400 leading-[1.2]">Rua Manoel Teixeira, 215 - Centro |<br /> Trairi - CE</p>
-                  <p className="text-gray-400"></p>
-                  <p className="text-gray-400 text-sm">CEP: 62690-000</p>
-                </div>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-primary flex-shrink-0" />
-                <a
-                  href="tel:+5585996438060"
-                  className="text-gray-400 hover:text-primary transition-colors duration-300"
-                >
-                  (85) 99643-8060
-                </a>
-              </li>
+              {units.map((unit) => (
+                <li key={unit.id} className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-white font-semibold text-sm">{unit.name}</p>
+                    <p className="text-gray-400 text-sm leading-snug">{unit.address}, {unit.city}</p>
+                    <a
+                      href={`tel:+${unit.whatsapp}`}
+                      className="text-gray-400 hover:text-primary transition-colors duration-300 text-sm"
+                    >
+                      {unit.phone}
+                    </a>
+                  </div>
+                </li>
+              ))}
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary flex-shrink-0" />
                 <a
-                  href="mailto:clinicagalvao@hotmail.com"
+                  href={`mailto:${EMAIL}`}
                   className="text-gray-400 hover:text-primary transition-colors duration-300"
                 >
-                  clinicagalvao@hotmail.com
+                  {EMAIL}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-gray-400">Seg - Sex: 7h - 17h</p>
-                  <p className="text-gray-400">Sábado: 7h - 12h</p>
+                  <p className="text-white font-semibold text-sm">Horário (Trairi e Flecheiras)</p>
+                  <p className="text-gray-400 text-sm">Seg - Sex: 7h - 17h</p>
+                  <p className="text-gray-400 text-sm">Sábado: 7h - 12h</p>
+                  <p className="text-gray-400 text-sm">Laboratório: 7h - 10h</p>
+                  <p className="text-gray-400 text-sm">Coleta domiciliar: agende pelo WhatsApp</p>
                 </div>
               </li>
             </ul>

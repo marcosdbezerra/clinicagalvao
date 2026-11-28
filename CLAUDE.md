@@ -33,18 +33,25 @@ src/
 │   │   └── MobileMenu.jsx # Mobile navigation menu
 │   ├── sections/        # Page sections (in order of appearance)
 │   │   ├── Hero.jsx     # Landing hero section
+│   │   ├── AboutCEO.jsx # About/CEO section
 │   │   ├── Specialties.jsx # Services/specialties display
-│   │   ├── Environment.jsx # Clinic environment gallery
+│   │   ├── HomeCollection.jsx # Home exam collection ("coleta domiciliar")
 │   │   ├── Team.jsx     # Specialists carousel with infinite scroll
-│   │   └── Location.jsx # Map and contact information
+│   │   ├── Units.jsx    # Clinic units: Trairi and Flecheiras
+│   │   ├── Location.jsx # Map/contact with unit tabs + schedule
+│   │   └── Environment.jsx # Clinic environment gallery (currently unused)
 │   ├── ui/              # Reusable UI components
 │   │   ├── SectionWrapper.jsx # Animated section wrapper with viewport detection
 │   │   ├── Button.jsx   # Primary CTA button component
 │   │   └── Card.jsx     # Generic card component
 │   └── shared/          # Shared functionality
 │       └── WhatsAppButton.jsx # Fixed WhatsApp contact button
+├── data/
+│   └── units.js         # Units data (address, phones, hours, maps), WhatsApp helpers, scrollToSection
 ├── assets/
 │   ├── team/            # Specialist photos (real photos + photo-mock.jpg placeholder)
+│   ├── coleta/          # Home-collection photos
+│   ├── unidades/        # Unit photos
 │   └── [logos & images]
 ├── App.jsx              # Main app component, composes all sections
 ├── main.jsx             # React entry point
@@ -74,7 +81,7 @@ src/
 
 ### Navigation System
 - Smooth scroll to section with offset for fixed navbar (80px)
-- Section IDs: `home`, `specialties`, `environment`, `team`, `location`
+- Section IDs: `home`, `sobre`, `specialties`, `coleta-domiciliar`, `team`, `unidades`, `location`
 - Navbar state management: scroll position detection, visibility toggle, mobile menu
 
 ## Custom Configuration
@@ -107,7 +114,9 @@ secondary-light: '#8a8a8a'  // Lighter gray
 - Fixed floating button (bottom-right: 6rem from edges)
 - Pulse animation for attention
 - Opens WhatsApp with pre-filled message
-- Default phone: `5585996438060`
+- Trairi default / home collection phone: `5585996438060`
+- Flecheiras phone: `5585998430074`
+- Both numbers are defined in `src/data/units.js`
 
 ### Glassmorphism Effects
 - Navbar uses backdrop blur with transparency
@@ -132,6 +141,11 @@ secondary-light: '#8a8a8a'  // Lighter gray
 - Most content is hardcoded within section components
 - Text is in Portuguese (Brazilian)
 - Medical specialties and clinic information are static
+
+### Units Data
+- Unit info (addresses, phones, hours, services) lives in `src/data/units.js`
+- Consumed by `Units`, `Location`, `Footer` and `HomeCollection`
+- Update units there rather than hardcoding values in components
 
 ## Development Notes
 

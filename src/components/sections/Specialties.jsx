@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Heart,
+  Home,
   Stethoscope,
   Baby,
   User,
@@ -19,6 +20,7 @@ import {
 } from 'lucide-react';
 import Card from '../ui/Card';
 import SectionWrapper from '../ui/SectionWrapper';
+import { scrollToSection } from '../../data/units';
 
 const Specialties = () => {
   const [showAll, setShowAll] = useState(false);
@@ -45,8 +47,17 @@ const Specialties = () => {
     {
       icon: <User className="w-8 h-8" />,
       name: 'Clínico Geral',
-      description: 'Atendimento primário e preventivo para toda família.',
+      description: 'Atendimento primário e preventivo para toda família, em Trairi e Flecheiras.',
       color: 'bg-teal-100 text-teal-600',
+      badge: 'Também em Flecheiras',
+    },
+    {
+      icon: <Home className="w-8 h-8" />,
+      name: 'Coleta Domiciliar',
+      description: 'Exames laboratoriais coletados no conforto da sua casa, em Trairi e Flecheiras.',
+      color: 'bg-primary/10 text-primary',
+      target: 'coleta-domiciliar',
+      badge: 'Novo',
     },
     {
       icon: <Sparkles className="w-8 h-8" />,
@@ -192,8 +203,7 @@ const Specialties = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg text-secondary max-w-2xl mx-auto"
         >
-          Contamos com uma equipe multidisciplinar pronta para oferecer o melhor
-          atendimento em diversas especialidades médicas.
+          Contamos com uma equipe multidisciplinar pronta para oferecer o melhor atendimento em diversas especialidades, na sede em Trairi e na nova unidade em Flecheiras.
         </motion.p>
       </div>
 
@@ -220,6 +230,9 @@ const Specialties = () => {
                   <div className={`w-16 h-16 ${specialty.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                     {specialty.icon}
                   </div>
+                  {specialty.badge && (
+                    <span className="self-start inline-block px-2.5 py-1 mb-2 rounded-full bg-primary/10 text-primary text-xs font-semibold">{specialty.badge}</span>
+                  )}
                   <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors duration-300">
                     {specialty.name}
                   </h3>
@@ -227,12 +240,7 @@ const Specialties = () => {
                     {specialty.description}
                   </p>
                   <button
-                    onClick={() => {
-            const element = document.getElementById('location');
-            if (element) {
-              element.scrollIntoView({ behavior: 'smooth' });
-            }
-          }}
+                    onClick={() => scrollToSection(specialty.target || 'location')}
                     className="flex items-center text-primary font-semibold text-sm group-hover:gap-2 transition-all duration-300"
                   >
                     Saiba mais
@@ -277,12 +285,7 @@ const Specialties = () => {
         className="text-center mt-6"
       >
         <button
-          onClick={() => {
-            const element = document.getElementById('location');
-            if (element) {
-              element.scrollIntoView({ behavior: 'smooth' });
-            }
-          }}
+          onClick={() => scrollToSection('location')}
           className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all duration-300 shadow-md hover:shadow-lg border-2 border-primary/20"
         >
           Agendar Consulta

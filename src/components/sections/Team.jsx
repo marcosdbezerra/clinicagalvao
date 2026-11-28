@@ -51,6 +51,7 @@ const Team = () => {
       crm: 'CRM/CE 23594',
       photo: arturGadelha,
       bio: 'Atendimento médico integral e preventivo, para diagnóstico e acompanhamento geral da saúde.',
+      badge: 'Atende em Flecheiras',
     },
     {
       name: 'Dr. Brendow Mártin',
@@ -275,8 +276,7 @@ const Team = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg text-secondary max-w-2xl mx-auto"
         >
-          Conheça nossa equipe de especialistas qualificados, todos comprometidos
-          com sua saúde e bem-estar através de atendimento humanizado e personalizado.
+          Conheça nossa equipe de especialistas qualificados, comprometidos com a sua saúde e bem-estar através de um atendimento humanizado e personalizado em nossas unidades.
         </motion.p>
       </div>
 
@@ -343,6 +343,9 @@ const Team = () => {
                   <p className="text-primary font-bold text-sm mb-2 pointer-events-none">
                     {specialist.specialty}
                   </p>
+                  {specialist.badge && (
+                    <span className="inline-block mb-2 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold pointer-events-none">{specialist.badge}</span>
+                  )}
                   <p className="text-xs text-secondary mb-3 font-semibold pointer-events-none">{specialist.crm}</p>
                   <p className="text-sm text-secondary leading-relaxed line-clamp-3 pointer-events-none">
                     {specialist.bio}

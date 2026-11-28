@@ -49,8 +49,9 @@ const Navbar = () => {
     { name: 'Início', id: 'home' },
     { name: 'Sobre', id: 'sobre' },
     { name: 'Especialidades', id: 'specialties' },
-    //{ name: 'Ambiente', id: 'environment' },
+    { name: 'Coleta Domiciliar', id: 'coleta-domiciliar' },
     { name: 'Equipe', id: 'team' },
+    { name: 'Unidades', id: 'unidades' },
   ];
 
   return (
@@ -82,7 +83,7 @@ const Navbar = () => {
             </motion.div>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-5 xl:space-x-8">
               {navLinks.map((link, index) => (
                 <motion.button
                   key={link.name}
@@ -90,7 +91,7 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * index }}
                   onClick={() => scrollToSection(link.id)}
-                  className="text-secondary hover:text-primary font-medium transition-colors duration-300 relative group"
+                  className="text-secondary hover:text-primary font-medium whitespace-nowrap transition-colors duration-300 relative group"
                 >
                   {link.name}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />

@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Stethoscope, Heart, Users } from 'lucide-react';
-import fachada from '../../assets/fachada.webp'
+import { ArrowRight, Stethoscope, Heart, Users, MapPin, Home } from 'lucide-react';
+import fachada from '../../assets/unidades/trairi.webp';
 import Button from '../ui/Button';
+import { scrollToSection } from '../../data/units';
 
 const Hero = () => {
   const whatsappNumber = '5585996438060';
@@ -43,16 +44,29 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-8"
           >
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold"
-            >
-              <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-              Excelência em saúde há mais de 10 anos
-            </motion.div>
+            {/* Badges */}
+            <div className="flex flex-wrap items-center gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold"
+              >
+                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                Excelência em saúde há mais de 10 anos
+              </motion.div>
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                onClick={() => scrollToSection('unidades')}
+                className="inline-flex items-center gap-2 bg-white border border-primary/30 text-primary px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary hover:text-white transition-colors duration-300"
+              >
+                <MapPin className="w-4 h-4" />
+                Nova unidade em Flecheiras
+              </motion.button>
+            </div>
 
             {/* Headline */}
             <motion.h1
@@ -72,7 +86,7 @@ const Hero = () => {
               transition={{ delay: 0.5 }}
               className="text-lg md:text-xl text-secondary leading-relaxed"
             >
-              Atendimento multidisciplinar com excelência e humanização.
+              Atendimento multidisciplinar com excelência e humanização, agora em Trairi e Flecheiras.
               Cuidamos de você e da sua família com dedicação e profissionalismo.
             </motion.p>
 
@@ -104,6 +118,26 @@ const Hero = () => {
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </motion.div>
+
+            {/* Home collection highlight */}
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65 }}
+              onClick={() => scrollToSection('coleta-domiciliar')}
+              aria-label="Saiba mais sobre a coleta domiciliar de exames"
+              className="w-full max-w-xl text-left flex items-center gap-4 bg-white/80 backdrop-blur border border-primary/20 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 group"
+            >
+              <div className="w-12 h-12 bg-primary text-white rounded-xl flex-shrink-0 flex items-center justify-center">
+                <Home className="w-6 h-6" />
+              </div>
+              <div className="flex-1">
+                <p className="font-bold text-gray-900">Coleta domiciliar de exames</p>
+                <p className="text-sm text-secondary">Nossa equipe vai até você em Trairi e Flecheiras.</p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-primary flex-shrink-0 group-hover:translate-x-1 transition-transform duration-300" />
+            </motion.button>
 
             {/* Features */}
             <motion.div
