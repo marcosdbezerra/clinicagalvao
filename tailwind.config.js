@@ -3,6 +3,7 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    "!./src/bio/**", // o biolink tem CSS próprio (src/bio/bio.css)
   ],
   theme: {
     extend: {

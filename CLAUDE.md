@@ -147,6 +147,16 @@ secondary-light: '#8a8a8a'  // Lighter gray
 - Consumed by `Units`, `Location`, `Footer` and `HomeCollection`
 - Update units there rather than hardcoding values in components
 
+## Biolink (`/bio`)
+
+Link fixado na bio do Instagram. Página própria do Vite (`bio/index.html` + `src/bio/`), separada da landing page: sem Tailwind, sem Framer Motion, CSS em `src/bio/bio.css`.
+
+- `vite.config.js` gera o HTML já desenhado no build (`src/bio/prerender.jsx`) e coloca o CSS dentro dele: a página aparece e os links funcionam antes do JavaScript.
+- `src/bio/dados.js`: conteúdo embutido (links, textos, especialidades, horários). O conteúdo editado no CRM vem do Supabase (`src/bio/api.js`: `clinicagalvao_biolink_publico`, `clinicagalvao_biolink_registrar`) e entra no lugar. Sem `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` ou sem rede, fica o embutido.
+- Os endereços do rodapé estão em `dados.js` e repetem `src/data/units.js`: mudou um, mude o outro.
+- A foto do cartão de WhatsApp sai do texto do link ("Trairi", "Flecheiras") ou do ícone `casa` / `exame` (coleta).
+- Marca em `src/bio/logoCaminhos.js` (traçado oficial, não editar) e `src/bio/marca.js` (sprite). Imagem de compartilhamento: `public/bio/og.jpg`.
+
 ## Development Notes
 
 - All components use functional components with React hooks
